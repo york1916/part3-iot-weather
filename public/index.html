@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0b1727" />
+    <title>IoT Weather Monitor</title>
+    <link rel="stylesheet" href="/style.css" />
+    <script src="/script.js" defer></script>
+  </head>
+  <body>
+    <main class="page-shell">
+      <header class="topbar">
+        <a class="brand" href="/" aria-label="IoT Weather Monitor home">
+          <span class="brand-icon" aria-hidden="true">◉</span>
+          <span>FIELDNOTE <span class="brand-light">/ WEATHER</span></span>
+        </a>
+        <div class="live-indicator"><span class="live-dot"></span> LIVE MONITOR</div>
+      </header>
+
+      <section class="intro">
+        <div class="eyebrow"><span>ENVIRONMENTAL SENSING</span><span class="eyebrow-line"></span><span>ALGIERS · 36.75°N 3.06°E</span></div>
+        <h1>Weather, <em>in the moment.</em></h1>
+        <p class="subtitle">A small window into the conditions around us. Live readings are collected from Open-Meteo and stored for a clear view over time.</p>
+        <div class="hero-actions">
+          <button id="fetch-now" class="primary-button" type="button"><span class="button-symbol">＋</span> Fetch new reading</button>
+          <span id="status" class="status" role="status" aria-live="polite">Connecting to station…</span>
+        </div>
+      </section>
+
+      <section class="current-section" aria-labelledby="current-title">
+        <div class="section-heading">
+          <div><span class="section-kicker">LATEST OBSERVATION</span><h2 id="current-title">Right now</h2></div>
+          <span id="current-time" class="section-note">Waiting for first reading</span>
+        </div>
+        <div class="metric-grid">
+          <article class="metric-card temperature-card">
+            <div class="metric-top"><span class="metric-label">AIR TEMPERATURE</span><span class="metric-icon">°</span></div>
+            <div class="metric-value"><span id="temperature">—</span><span class="unit">°C</span></div>
+            <div class="metric-foot"><span class="metric-dot warm"></span> Open-Meteo · 2 m above ground</div>
+          </article>
+          <article class="metric-card humidity-card">
+            <div class="metric-top"><span class="metric-label">RELATIVE HUMIDITY</span><span class="metric-icon humidity-icon">◌</span></div>
+            <div class="metric-value"><span id="humidity">—</span><span class="unit">%</span></div>
+            <div class="metric-foot"><span class="metric-dot cool"></span> Ambient moisture in the air</div>
+          </article>
+        </div>
+      </section>
+
+      <section class="readings-section" aria-labelledby="recent-title">
+        <div class="section-heading readings-heading">
+          <div><span class="section-kicker">SENSOR LOG</span><h2 id="recent-title">Recent readings</h2></div>
+          <span class="count-pill"><span class="metric-dot cool"></span> LAST 24 HOURS <b id="recent-count">0</b></span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>RECORDED AT</th><th>TEMPERATURE</th><th>HUMIDITY</th><th class="action-column">ACTION</th></tr></thead>
+            <tbody id="recent-rows"><tr><td colspan="4" class="empty-state">No readings yet. Fetch one to start your sensor log.</td></tr></tbody>
+          </table>
+        </div>
+        <div class="all-readings-heading"><span>ALL STORED READINGS</span><span id="all-count">0 records</span></div>
+        <div class="table-wrap all-table-wrap">
+          <table>
+            <thead><tr><th>RECORDED AT</th><th>TEMPERATURE</th><th>HUMIDITY</th><th class="action-column">ACTION</th></tr></thead>
+            <tbody id="all-rows"><tr><td colspan="4" class="empty-state">No stored readings.</td></tr></tbody>
+          </table>
+        </div>
+      </section>
+
+      <footer><span>FIELDNOTE <span class="brand-light">/ WEATHER STATION</span></span><span>Measurements refreshed every hour</span></footer>
+    </main>
+  </body>
+</html>
